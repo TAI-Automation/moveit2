@@ -2,6 +2,20 @@
 Changelog for package moveit_simple_controller_manager
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.14.1 (2025-09-09)
+-------------------
+* Use "&&" instead of "and" (`#3510 <https://github.com/moveit/moveit2/issues/3510>`_)
+* Contributors: Silvio Traversaro
+
+2.14.0 (2025-06-13)
+-------------------
+
+2.13.2 (2025-04-16)
+-------------------
+
+2.13.1 (2025-04-15)
+-------------------
+
 2.13.0 (2025-02-15)
 -------------------
 * Parallel gripper controller (`#3246 <https://github.com/ros-planning/moveit2/issues/3246>`_)
