@@ -3,8 +3,11 @@ target_include_directories(
   moveit_kinematics_base
   PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
          $<INSTALL_INTERFACE:include/moveit_core>)
-target_link_libraries(moveit_kinematics_base moveit_macros moveit_robot_model
-                      moveit_utils)
+target_link_libraries(moveit_kinematics_base
+  PUBLIC
+    moveit_macros
+    moveit_robot_model
+    moveit_utils)
 include(GenerateExportHeader)
 generate_export_header(moveit_kinematics_base)
 target_include_directories(
@@ -12,15 +15,17 @@ target_include_directories(
 )# for this library
 
 # This line ensures that messages are built before the library is built
-ament_target_dependencies(
-  moveit_kinematics_base
-  rclcpp
-  urdf
-  urdfdom_headers
-  srdfdom
-  moveit_msgs
-  geometric_shapes
-  geometry_msgs)
+target_link_libraries(moveit_kinematics_base
+  PUBLIC
+    rclcpp::rclcpp
+    urdf::urdf
+    urdfdom_headers::urdfdom_headers
+    srdfdom::srdfdom
+    moveit_msgs::moveit_msgs__rosidl_generator_cpp
+    moveit_msgs::moveit_msgs__rosidl_typesupport_cpp
+    geometric_shapes::geometric_shapes
+    geometry_msgs::geometry_msgs__rosidl_generator_cpp
+    geometry_msgs::geometry_msgs__rosidl_typesupport_cpp)
 
 install(DIRECTORY include/ DESTINATION include/moveit_core)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/moveit_kinematics_base_export.h

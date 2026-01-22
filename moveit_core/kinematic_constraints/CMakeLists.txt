@@ -16,19 +16,22 @@ target_include_directories(
 set_target_properties(moveit_kinematic_constraints
                       PROPERTIES VERSION "${${PROJECT_NAME}_VERSION}")
 
-ament_target_dependencies(
-  moveit_kinematic_constraints
-  urdf
-  urdfdom
-  urdfdom_headers
-  tf2_geometry_msgs
-  geometry_msgs
-  visualization_msgs
-  tf2_eigen)
-
-target_link_libraries(
-  moveit_kinematic_constraints moveit_collision_detection_fcl
-  moveit_kinematics_base moveit_robot_state moveit_robot_model moveit_utils)
+target_link_libraries(moveit_kinematic_constraints
+  PUBLIC
+    urdf::urdf
+    urdfdom::urdfdom
+    urdfdom_headers::urdfdom_headers
+    tf2_geometry_msgs::tf2_geometry_msgs
+    geometry_msgs::geometry_msgs__rosidl_generator_cpp
+    geometry_msgs::geometry_msgs__rosidl_typesupport_cpp
+    visualization_msgs::visualization_msgs__rosidl_generator_cpp
+    visualization_msgs::visualization_msgs__rosidl_typesupport_cpp
+    tf2_eigen::tf2_eigen
+    moveit_collision_detection_fcl
+    moveit_kinematics_base
+    moveit_robot_state
+    moveit_robot_model
+    moveit_utils)
 
 install(DIRECTORY include/ DESTINATION include/moveit_core)
 

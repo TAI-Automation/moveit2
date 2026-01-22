@@ -16,20 +16,21 @@ target_include_directories(
 include(GenerateExportHeader)
 generate_export_header(moveit_collision_detection)
 
-ament_target_dependencies(
-  moveit_collision_detection
-  eigen_stl_containers
-  pluginlib
-  rclcpp
-  rmw_implementation
-  urdf
-  urdfdom
-  urdfdom_headers
-  srdfdom
-  visualization_msgs
-  tf2_eigen
-  geometric_shapes
-  octomap)
+target_link_libraries(moveit_collision_detection
+  PUBLIC
+    eigen_stl_containers::eigen_stl_containers
+    pluginlib::pluginlib
+    rclcpp::rclcpp
+    rmw_implementation::rmw_implementation
+    urdf::urdf
+    urdfdom::urdfdom
+    urdfdom_headers::urdfdom_headers
+    srdfdom::srdfdom
+    visualization_msgs::visualization_msgs__rosidl_generator_cpp
+    visualization_msgs::visualization_msgs__rosidl_typesupport_cpp
+    tf2_eigen::tf2_eigen
+    geometric_shapes::geometric_shapes
+    octomap)
 target_include_directories(
   moveit_collision_detection BEFORE
   PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>)
@@ -40,8 +41,10 @@ target_include_directories(
 set_target_properties(moveit_collision_detection
                       PROPERTIES VERSION ${${PROJECT_NAME}_VERSION})
 
-target_link_libraries(moveit_collision_detection moveit_robot_state
-                      moveit_utils)
+target_link_libraries(moveit_collision_detection
+  PUBLIC
+    moveit_robot_state
+    moveit_utils)
 
 # unit tests
 if(BUILD_TESTING)

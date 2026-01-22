@@ -15,12 +15,21 @@ target_include_directories(
 set_target_properties(moveit_collision_distance_field
                       PROPERTIES VERSION "${${PROJECT_NAME}_VERSION}")
 
-ament_target_dependencies(moveit_collision_distance_field urdf
-                          visualization_msgs tf2_eigen geometric_shapes octomap)
+target_link_libraries(moveit_collision_distance_field
+  PUBLIC
+    urdf::urdf
+    visualization_msgs::visualization_msgs__rosidl_generator_cpp
+    visualization_msgs::visualization_msgs__rosidl_typesupport_cpp
+    tf2_eigen::tf2_eigen
+    geometric_shapes::geometric_shapes
+    octomap)
 
-target_link_libraries(
-  moveit_collision_distance_field moveit_planning_scene moveit_distance_field
-  moveit_collision_detection moveit_robot_state)
+target_link_libraries(moveit_collision_distance_field
+  PUBLIC
+    moveit_planning_scene
+    moveit_distance_field
+    moveit_collision_detection
+    moveit_robot_state)
 
 install(DIRECTORY include/ DESTINATION include/moveit_core)
 install(
@@ -33,16 +42,20 @@ if(BUILD_TESTING)
 
   ament_add_gtest(test_collision_distance_field
                   test/test_collision_distance_field.cpp)
-  ament_target_dependencies(test_collision_distance_field geometric_shapes
-                            octomap srdfdom resource_retriever)
-  target_link_libraries(
-    test_collision_distance_field
-    moveit_collision_distance_field
-    moveit_collision_detection
-    moveit_distance_field
-    moveit_robot_model
-    moveit_robot_state
-    moveit_test_utils
-    moveit_transforms
-    moveit_planning_scene)
+  target_link_libraries(test_collision_distance_field
+    PRIVATE
+      geometric_shapes::geometric_shapes
+      octomap
+      srdfdom::srdfdom
+      resource_retriever::resource_retriever)
+  target_link_libraries(test_collision_distance_field
+    PRIVATE
+      moveit_collision_distance_field
+      moveit_collision_detection
+      moveit_distance_field
+      moveit_robot_model
+      moveit_robot_state
+      moveit_test_utils
+      moveit_transforms
+      moveit_planning_scene)
 endif()

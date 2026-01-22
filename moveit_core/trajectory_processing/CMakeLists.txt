@@ -8,17 +8,19 @@ target_include_directories(
          $<INSTALL_INTERFACE:include/moveit_core>)
 set_target_properties(moveit_trajectory_processing
                       PROPERTIES VERSION "${${PROJECT_NAME}_VERSION}")
-ament_target_dependencies(
-  moveit_trajectory_processing
-  rclcpp
-  rmw_implementation
-  urdf
-  urdfdom
-  urdfdom_headers
-  visualization_msgs
-  Boost)
-target_link_libraries(moveit_trajectory_processing moveit_robot_state
-                      moveit_robot_trajectory ruckig::ruckig)
+target_link_libraries(moveit_trajectory_processing
+  PUBLIC
+    rclcpp::rclcpp
+    rmw_implementation::rmw_implementation
+    urdf::urdf
+    urdfdom::urdfdom
+    urdfdom_headers::urdfdom_headers
+    visualization_msgs::visualization_msgs__rosidl_generator_cpp
+    visualization_msgs::visualization_msgs__rosidl_typesupport_cpp
+    Boost::boost
+    moveit_robot_state
+    moveit_robot_trajectory
+    ruckig::ruckig)
 
 install(DIRECTORY include/ DESTINATION include/moveit_core)
 

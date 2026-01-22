@@ -41,6 +41,13 @@ find_package(urdfdom REQUIRED)
 find_package(urdfdom_headers REQUIRED)
 find_package(visualization_msgs REQUIRED)
 
+if(NOT TARGET urdfdom::urdfdom)
+  add_library(urdfdom::urdfdom INTERFACE IMPORTED)
+  set_target_properties(urdfdom::urdfdom PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES "${urdfdom_INCLUDE_DIRS}"
+    INTERFACE_LINK_LIBRARIES "${urdfdom_LIBRARIES}")
+endif()
+
 # Finds Boost Components
 include(ConfigExtras.cmake)
 
